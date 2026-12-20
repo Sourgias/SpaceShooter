@@ -7,13 +7,18 @@ Created on Mon Jan  6 13:43:24 2025
 
 
 import pygame
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+def asset(*parts):
+    """Path to a file next to this script, so the game runs from any folder."""
+    return os.path.join(BASE_DIR, *parts)
 import random 
 import math
 
 class Blue(pygame.sprite.Sprite):
     def __init__(self,groups):
         super().__init__(groups)
-        self.image= pygame.image.load(r"C:\Users\User\Desktop\Space Shotoer\PlanetBlue.png").convert_alpha()
+        self.image= pygame.image.load(asset("assets/PlanetBlue.png")).convert_alpha()
         self.image = pygame.transform.scale(self.image, (self.image.get_width() * 5, self.image.get_height() * 5))
         self.rect = self.image.get_rect(center=(WINDOW_WIDTH/2, 0))
         
@@ -24,7 +29,7 @@ class Player(pygame.sprite.Sprite):
     def __init__(self, groups):
         super().__init__(groups)
         
-        self.image = pygame.image.load(r"C:\Users\User\Desktop\Space Shotoer\tiny_ship17.png").convert_alpha()             
+        self.image = pygame.image.load(asset("assets/tiny_ship17.png")).convert_alpha()             
         self.image = pygame.transform.scale_by(self.image, 3)             
         self.rect = self.image.get_rect(center=(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2))
         self.mask = pygame.mask.from_surface(self.image)
@@ -66,7 +71,7 @@ class Laser(pygame.sprite.Sprite):
     def __init__(self, groups, player):
         super().__init__(groups)
 
-        self.image = pygame.image.load(r"C:\Users\User\Desktop\Space Shotoer\lasser02.png").convert_alpha()
+        self.image = pygame.image.load(asset("assets/lasser02.png")).convert_alpha()
         self.image = pygame.transform.rotate(self.image,90)
         self.image = pygame.transform.scale(self.image, (self.image.get_width() * 1, self.image.get_height() * 2))
         self.rect = self.image.get_rect()
@@ -109,7 +114,7 @@ class Comet1(pygame.sprite.Sprite):
     def __init__(self, groups, x=None, y=None, angle=None):
         super().__init__(groups)
 
-        self.image = pygame.image.load(r"C:\Users\User\Desktop\Space Shotoer\comet_1.png").convert_alpha()
+        self.image = pygame.image.load(asset("assets/comet_1.png")).convert_alpha()
         self.image = pygame.transform.scale_by(self.image, 2)
         self.image =pygame.transform.rotate(self.image, random.randint(0, 360))
         self.rect = self.image.get_rect()
@@ -153,7 +158,7 @@ class Comet2(pygame.sprite.Sprite):
         super().__init__(groups)
         #print("Comet created!")  # Debug print
     
-        self.image = pygame.image.load(r"C:\Users\User\Desktop\Space Shotoer\comet_2.png").convert_alpha()
+        self.image = pygame.image.load(asset("assets/comet_2.png")).convert_alpha()
         self.image = pygame.transform.scale_by(self.image, 2)
         self.image =pygame.transform.rotate(self.image, random.randint(0, 360))
         self.rect = self.image.get_rect()
@@ -195,12 +200,15 @@ display_surface = pygame.display.set_mode((WINDOW_WIDTH,WINDOW_HEIGHT))
 
 clock= pygame.time.Clock()
 
-font =pygame.font.Font(r"C:\Users\User\Desktop\Space Shotoer\SRAFreePixelFontPack\PixelMiddle.ttf",40)
+try:
+    font = pygame.font.Font(asset("assets/SRAFreePixelFontPack/PixelMiddle.ttf"), 40)
+except (FileNotFoundError, OSError):
+    font = pygame.font.Font(None, 40)  # pixel font not included: fall back to the default font
 text_surf = font.render("test",True,'white')
 
 #import images
 #Ship/lasser
-# ship = pygame.image.load(r"C:\Users\User\Desktop\Space Shotoer\tiny_ship17.png").convert_alpha()
+# ship = pygame.image.load(asset("assets/tiny_ship17.png")).convert_alpha()
 # ship2 = pygame.transform.scale_by(ship,1)
 # ship2_rect = ship2.get_rect(center= (WINDOW_WIDTH/2, WINDOW_HEIGHT/2))
 
@@ -211,25 +219,25 @@ comet2 = Comet2(groups=all_sprites)
 player= Player(all_sprites)
 
 
-laser = pygame.image.load(r"C:\Users\User\Desktop\Space Shotoer\lasser02.png").convert_alpha()
+laser = pygame.image.load(asset("assets/lasser02.png")).convert_alpha()
 laser2 = pygame.transform.scale_by(laser,2)
 laser_rect = laser2.get_rect(bottomleft=(20,WINDOW_HEIGHT-20))
 
 #comet/plannets
-comet_1 = pygame.image.load(r"C:\Users\User\Desktop\Space Shotoer\comet_1.png").convert_alpha()
+comet_1 = pygame.image.load(asset("assets/comet_1.png")).convert_alpha()
 comet_1_2 = pygame.transform.scale_by(comet_1,3)
 comet_1_rect = comet_1_2.get_rect(center = (WINDOW_WIDTH/3, WINDOW_HEIGHT/3))
 
-comet_2 = pygame.image.load(r"C:\Users\User\Desktop\Space Shotoer\comet_2.png").convert_alpha()
+comet_2 = pygame.image.load(asset("assets/comet_2.png")).convert_alpha()
 comet_2_2 = pygame.transform.scale_by(comet_2,3)
 comet_2_rect= comet_2_2.get_rect(center=(WINDOW_WIDTH/4,WINDOW_HEIGHT/4))
 
-PlanetBlue = pygame.image.load(r"C:\Users\User\Desktop\Space Shotoer\PlanetBlue.png").convert_alpha()
+PlanetBlue = pygame.image.load(asset("assets/PlanetBlue.png")).convert_alpha()
 PlanetBlue2 = pygame.transform.scale_by(PlanetBlue, 10)
 
 
 # Load star image
-star_image_path = r"C:\Users\User\Desktop\Space Shotoer\stars.png"  
+star_image_path = asset("assets/stars.png")  
 original_star = pygame.image.load(star_image_path).convert_alpha()
 
 # Function to generate random star transformations
